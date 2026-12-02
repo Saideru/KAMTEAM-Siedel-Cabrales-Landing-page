@@ -155,23 +155,35 @@ $("#year").textContent = new Date().getFullYear();
 /* ================================================================
    Data
    ================================================================ */
+const PROJECT_GROUPS = [
+  { id: "kam",      title: "KAM Team",          label: "KAM TEAM",          blurb: "Client websites and operations systems delivered with the KAM Team / Vexcel Path." },
+  { id: "personal", title: "Personal Projects", label: "PERSONAL PROJECTS", blurb: "Independent builds and private client systems." }
+];
+
 const PROJECTS = [
-  { name: "Leadly", img: "assets/projects/leadly.webp",               url: "https://leadly-KAMTEAM.vercel.app/",           role: "AI lead platform",   stack: "Next.js / Gemini AI", summary: "Leadly — an AI-powered B2B lead generation platform built for KAM Team. Prospectors describe their ideal client profile; Leadly queries live business sources, scores each match 0–100, and drafts personalised outreach emails ready to send from the Campaign Inbox. Settings let the team define their company positioning, target locations, and active products so the AI engine can refine results on every run." },
-  { name: "Solvera", img: "assets/projects/solvera.webp",              url: "https://solveraca.com/",                       role: "Client website",     stack: "Next.js / Tailwind", summary: "Solvera CA — business services and corporate site." },
-  { name: "Sign with Manny", img: "assets/projects/signwithmanny.webp", url: "https://signwithmanny.com/", role: "Real estate website", stack: "Real estate / client site", summary: "Real estate website for Manny Meneses, serving buyers, sellers, and investors in the San Fernando Valley." },
-  { name: "TAZBM", img: "assets/projects/tazbm.webp", url: "https://tazbm.com/", role: "Property management", stack: "Real estate / client site", summary: "Property management and real estate services in the San Fernando Valley." },
-  { name: "Notifiiem", img: "assets/projects/notifiiem.webp", url: "https://notifiiem.com/", role: "Digital visibility", stack: "Real estate / lead gen", summary: "Digital visibility and lead generation for real estate professionals and businesses." },
-  { name: "Igneo Cafe", img: "assets/projects/igneo-cafe.webp",           url: "https://igneo-cafe.vercel.app/",               role: "Cafe / bar site",    stack: "React / Vite / Tailwind", summary: "Igneo Cafe — Mexican-inspired cafe and bar in Mandaluyong." },
-  { name: "Indoor Golf Venture", img: "assets/projects/indoor-golf.webp",  url: "https://indoor-golf-venture.vercel.app/",      role: "Venue landing page", stack: "React / Vercel",     summary: "Indoor golf simulator venue — bookings and info." },
-  { name: "7i Audio", img: "assets/projects/7i-audio.webp",             url: "https://7i-audio.vercel.app/",                 role: "Brand / e-commerce", stack: "Next.js / Vercel",   summary: "7i Audio — audio equipment brand site." },
-  { name: "Pong District Manila", img: "assets/projects/pong-district.webp", url: "https://pong-district-manila.vercel.app/",     role: "Venue landing page", stack: "Next.js / Tailwind", summary: "Ping-pong bar and lounge in Manila." },
-  { name: "1197 Cafe", img: "assets/projects/1197-cafe.webp",            url: "https://1197-cafe.vercel.app/",                role: "Cafe site",          stack: "Next.js / Vercel",   summary: "1197 Cafe — menu, hours and location." },
-  { name: "Chaya's Gift Shop", img: "assets/projects/chayas-gift-shop.webp",    url: "https://chayas-gift-shop.vercel.app/",         role: "Storefront",         stack: "Next.js / Vercel",   summary: "Chaya's Gift Shop — a curated gift store." },
-  { name: "PC-Mon", img: "assets/projects/pc-mon.webp",               url: "https://pc-mon.vercel.app/",                   role: "Service landing",    stack: "Next.js / Tailwind", summary: "PC-Mon — computer and laptop repair in San Pedro." },
-  { name: "Lead Generator (N0%1#3)", label: "Lead generator — client confidential", role: "Lead generation", stack: "Private system", summary: "Confidential internal system — access restricted.", private: true },
-  { name: "Payroll System (Q0%5^6$ 50%4!1#3)", label: "Payroll system — client confidential", role: "Payroll & compensation", stack: "Private system", summary: "Internal payroll system built for [REDACTED]. Automates salary computation, deductions, government contributions (SSS, PhilHealth, Pag-IBIG), and net pay calculation per pay period. Generates payslips and payroll summaries for management review — access restricted.", private: true },
-  { name: "Inventory (S0%6^4#)", label: "Inventory system — client confidential", role: "Inventory management", stack: "Private system", summary: "Internal inventory system tracking stock levels, item movement, and reorder thresholds across [REDACTED] operations. Records incoming and outgoing items with timestamps and generates inventory reports for auditing — access restricted.", private: true },
-  { name: "HRIS System (S0%6^4#)", label: "HRIS system — client confidential", role: "Human resources", stack: "Private system", summary: "Internal HRIS built for [REDACTED]. Centralises employee records, attendance tracking, leave management, and onboarding workflows. Provides HR with a single dashboard to monitor headcount, generate reports, and manage employee data across departments — access restricted.", private: true }
+  /* ---- KAM Team ---- */
+  { group: "kam", name: "Solvera Recuperative Care", img: "assets/projects/solvera.webp", url: "https://solveraca.com/", role: "Client website + dashboard", stack: "Next.js / Tailwind / Supabase", summary: "Solvera Recuperative Care, Bellflower CA — a short-term medical respite program for adults leaving the hospital. The site presents the program to referral partners and families with a secure partner referral form (document upload, HIPAA notice), inquiry forms, FAQ and a site chat assistant, and links straight into the live partner dashboard." },
+  { group: "kam", name: "Solvera Care Dashboard", url: "https://solveraca.com/", role: "HRIS & care operations", stack: "Next.js / Supabase / RBAC", summary: "Custom HRIS and care-operations dashboard taking a patient from referral to discharge in one system. Referral partners view live bed availability and track referrals; care staff log medication, alerts and care notes; administrators approve accounts, verify identities, manage rooms and beds, assign staff and review activity logs. Automated bed counts, discharge reminders at 3/2/1 days and auto-discharge on the day." },
+  { group: "kam", name: "Leadly", img: "assets/projects/leadly.webp", url: "https://leadly-KAMTEAM.vercel.app/", role: "AI lead platform", stack: "Next.js / Gemini AI", summary: "Leadly — an AI-powered B2B lead generation platform built for KAM Team. Prospectors describe their ideal client profile; Leadly queries live business sources, scores each match 0–100, and drafts personalised outreach emails ready to send from the Campaign Inbox. Settings let the team define their company positioning, target locations, and active products so the AI engine can refine results on every run." },
+  { group: "kam", name: "ATC Glass", url: "https://atc-glass-custom-tempered-glass.vercel.app/", role: "Bilingual client website", stack: "Next.js / Three.js", summary: "Custom tempered-glass fabrication site for Global Construct City, Pampanga. Bilingual English/Chinese, with a 5-step quote builder and a 3D glass viewer that brings fabrication leads in." },
+  { group: "kam", name: "Quote & Job Order Manager", url: "https://quote-job-order.vercel.app/", role: "Operations system", stack: "Next.js / Supabase", summary: "The system behind ATC Glass: quotations, Kanban job-order tracking from order to delivery, inventory, and a customer-facing order lookup." },
+  { group: "kam", name: "Smarthomes", url: "https://smarthomes-livid.vercel.app/", role: "Bilingual client website", stack: "Next.js / Tailwind", summary: "Smart locks and security showroom site for Global Construct City. Bilingual English/Chinese, with demo booking and WhatsApp service requests." },
+  { group: "kam", name: "Aurelia HRIS / Service Operations", url: "https://aurelia-smart-security.vercel.app/", role: "HRIS & service desk", stack: "Next.js / Supabase", summary: "The system behind Smarthomes: a service desk for support tickets, a warranty registry, and field technician operations and scheduling." },
+  { group: "kam", name: "Global Homes", url: "https://globalhomesfurniture.vercel.app/", role: "Bilingual client website", stack: "Next.js / Three.js", summary: "Furniture showroom site for Global Construct City. Bilingual English/Chinese, with consultation booking and a 3D furniture preview." },
+  { group: "kam", name: "Showroom Inventory & Client Manager", url: "https://atelier-molave-showroom-inventory-three.vercel.app/", role: "Multi-branch operations", stack: "Next.js / Supabase", summary: "The system behind Global Homes: product catalog, inventory and staff operations running across 7 showrooms in one dashboard." },
+
+  /* ---- Personal projects ---- */
+  { group: "personal", name: "Igneo Cafe", img: "assets/projects/igneo-cafe.webp", url: "https://igneo-cafe.vercel.app/", role: "Cafe / bar site", stack: "React / Vite / Tailwind", summary: "Igneo Cafe — Mexican-inspired cafe and bar in Mandaluyong." },
+  { group: "personal", name: "Indoor Golf Venture", img: "assets/projects/indoor-golf.webp", url: "https://indoor-golf-venture.vercel.app/", role: "Venue landing page", stack: "React / Vercel", summary: "Indoor golf simulator venue — bookings and info." },
+  { group: "personal", name: "7i Audio", img: "assets/projects/7i-audio.webp", url: "https://7i-audio.vercel.app/", role: "Brand / e-commerce", stack: "Next.js / Vercel", summary: "7i Audio — audio equipment brand site." },
+  { group: "personal", name: "Pong District Manila", img: "assets/projects/pong-district.webp", url: "https://pong-district-manila.vercel.app/", role: "Venue landing page", stack: "Next.js / Tailwind", summary: "Ping-pong bar and lounge in Manila." },
+  { group: "personal", name: "1197 Cafe", img: "assets/projects/1197-cafe.webp", url: "https://1197-cafe.vercel.app/", role: "Cafe site", stack: "Next.js / Vercel", summary: "1197 Cafe — menu, hours and location." },
+  { group: "personal", name: "Chaya's Gift Shop", img: "assets/projects/chayas-gift-shop.webp", url: "https://chayas-gift-shop.vercel.app/", role: "Storefront", stack: "Next.js / Vercel", summary: "Chaya's Gift Shop — a curated gift store." },
+  { group: "personal", name: "PC-Mon", img: "assets/projects/pc-mon.webp", url: "https://pc-mon.vercel.app/", role: "Service landing", stack: "Next.js / Tailwind", summary: "PC-Mon — computer and laptop repair in San Pedro." },
+  { group: "personal", name: "Lead Generator (N0%1#3)", label: "Lead generator — client confidential", role: "Lead generation", stack: "Private system", summary: "Confidential internal system — access restricted.", private: true },
+  { group: "personal", name: "Payroll System (Q0%5^6$ 50%4!1#3)", label: "Payroll system — client confidential", role: "Payroll & compensation", stack: "Private system", summary: "Internal payroll system built for [REDACTED]. Automates salary computation, deductions, government contributions (SSS, PhilHealth, Pag-IBIG), and net pay calculation per pay period. Generates payslips and payroll summaries for management review — access restricted.", private: true },
+  { group: "personal", name: "Inventory (S0%6^4#)", label: "Inventory system — client confidential", role: "Inventory management", stack: "Private system", summary: "Internal inventory system tracking stock levels, item movement, and reorder thresholds across [REDACTED] operations. Records incoming and outgoing items with timestamps and generates inventory reports for auditing — access restricted.", private: true },
+  { group: "personal", name: "HRIS System (S0%6^4#)", label: "HRIS system — client confidential", role: "Human resources", stack: "Private system", summary: "Internal HRIS built for [REDACTED]. Centralises employee records, attendance tracking, leave management, and onboarding workflows. Provides HR with a single dashboard to monitor headcount, generate reports, and manage employee data across departments — access restricted.", private: true }
 ];
 
 const PUBLIC_PROJECTS = PROJECTS.filter(p => !p.private);
@@ -192,21 +204,23 @@ const nameHTML = p => p.label
    ================================================================ */
 /* The list is pre-rendered in index.html so it's crawlable and works without JS;
    only build it here if that markup is missing. Keep both in sync with PROJECTS. */
-const projectList = $("#projectList");
-if (!projectList.children.length) projectList.innerHTML = PROJECTS.map((p, i) => {
+/* Each project keeps its index in PROJECTS so data-i lookups stay valid across groups. */
+const projectCardHTML = (p, i) => {
   const n = String(i + 1).padStart(2, "0");
   return `<li class="reveal" style="--ry:60px;--dur:620ms;--delay:${(i % 2) * 120}ms">
     <article class="venture" data-i="${i}">
-      <button type="button" class="proj-screen" aria-label="Preview ${esc(a11yName(p))}">
+      <button type="button" class="proj-screen${p.img ? "" : " no-shot"}" aria-label="Preview ${esc(a11yName(p))}">
         ${p.img ? `<img class="ps-shot" src="${esc(p.img)}" alt="" loading="lazy" decoding="async" width="960" height="600">` : ""}
         <span class="ps-bar"><span>tty${n} — ${esc(projectHost(p))}</span><span class="ps-live${p.private ? " is-private" : ""}">${p.private ? "PRIVATE" : "LIVE"}</span></span>
         <span class="ps-num" aria-hidden="true">${n}</span>
         <span class="ps-name" data-final="${p.private ? "Restricted" : "Click to Open"}" aria-hidden="true">${p.private ? "Restricted" : "Click to Open"}</span>
-        <span class="ps-meta" aria-hidden="true">ROLE   ${esc(p.role)}\nSTACK  ${esc(p.stack)}\nSTATUS ${p.private ? "RESTRICTED" : "DEPLOYED"}</span>
+        <span class="ps-meta" aria-hidden="true">ROLE   ${esc(p.role)}
+STACK  ${esc(p.stack)}
+STATUS ${p.private ? "RESTRICTED" : "DEPLOYED"}</span>
         <span class="btn ps-cta" aria-hidden="true">${p.private ? "&gt; Restricted_" : "&gt; Mount_"}</span>
       </button>
       <div class="venture-row">
-        <div><h3>${nameHTML(p)}</h3><p>${esc(p.summary)}</p></div>
+        <div><h4>${nameHTML(p)}</h4><p>${esc(p.summary)}</p></div>
         <div class="venture-meta">
           <p class="venture-year">Project ${n}</p>
           ${p.private
@@ -217,7 +231,17 @@ if (!projectList.children.length) projectList.innerHTML = PROJECTS.map((p, i) =>
       <p class="venture-cat">${esc(p.role)} · ${esc(p.stack)}</p>
     </article>
   </li>`;
-}).join("");
+};
+
+PROJECT_GROUPS.forEach(g => {
+  const list = $(`#projectList-${g.id}`);
+  if (!list || list.children.length) return;
+  list.innerHTML = PROJECTS
+    .map((p, i) => [p, i])
+    .filter(([p]) => p.group === g.id)
+    .map(([p, i]) => projectCardHTML(p, i))
+    .join("");
+});
 
 /* ================================================================
    Lenis smooth scroll (dynamic import so the page survives a CDN miss)
@@ -507,6 +531,11 @@ $$(".venture").forEach(card => {
 });
 $("#heroProjects").addEventListener("click", openProjects);
 
+/* Every "Portfolio" entry point (hero button, nav, mobile menu) lands in the same console UI. */
+$$('a[href="#projects"]').forEach(a => a.addEventListener("click", () => {
+  if (!$(".fx-projects:not(.is-closing)")) openProjects();
+}));
+
 let topZ = 200;
 const bringFront = win => { win.style.zIndex = ++topZ; };
 
@@ -606,15 +635,15 @@ function openProjects(){
   const win = document.createElement("div");
   win.className = "fx-win fx-projects";
   win.setAttribute("role", "dialog");
-  win.setAttribute("aria-label", "Projects console");
+  win.setAttribute("aria-label", "Portfolio console");
   win.setAttribute("data-lenis-prevent", "");
   const edge = innerWidth < 640 ? 12 : 20;
-  win.style.width = Math.min(440, innerWidth - edge * 2) + "px";
+  win.style.width = Math.min(470, innerWidth - edge * 2) + "px";
   win.style.left = edge + "px";
   win.style.bottom = edge + "px";
   bringFront(win);
 
-  const rows = PROJECTS.map((p, i) => {
+  const line = (p, i) => {
     const n = String(i + 1).padStart(2, "0");
     if (p.private){
       return `<button type="button" class="fx-proj-line fx-proj-line-button" data-i="${i}" aria-label="${esc(a11yName(p))}, access restricted" style="animation-delay:${i * 60}ms">` +
@@ -622,24 +651,31 @@ function openProjects(){
     }
     return `<a class="fx-proj-line" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-i="${i}" style="animation-delay:${i * 60}ms">` +
            `<span class="idx">[${n}]</span>&gt; ${esc(p.name)}<span class="host">// ${esc(projectHost(p))}</span></a>`;
+  };
+
+  const rows = PROJECT_GROUPS.map(g => {
+    const entries = PROJECTS.map((p, i) => [p, i]).filter(([p]) => p.group === g.id);
+    if (!entries.length) return "";
+    return `<p class="fx-proj-group">// ${esc(g.label)} <span>(${entries.length})</span></p>` +
+           entries.map(([p, i]) => line(p, i)).join("");
   }).join("");
 
   win.innerHTML = `
     <div class="fx-win-bar">
-      <span class="fx-win-title">MY PROJECTS</span>
-      <span class="fx-win-actions"><button type="button" aria-label="Close projects">x</button></span>
+      <span class="fx-win-title">MY PORTFOLIO</span>
+      <span class="fx-win-actions"><button type="button" aria-label="Close portfolio">x</button></span>
     </div>
     <div class="fx-proj-body">
       <button type="button" class="fx-proj-cmd" aria-expanded="false" aria-controls="fxProjList">siedel@node-07:~$ <span class="fx-proj-typed"></span><span class="cursor">▮</span><span class="fx-proj-hint">[ click to run ]</span></button>
       <div class="fx-proj-list" id="fxProjList" hidden>${rows}</div>
     </div>
-    <div class="fx-proj-foot">// ${PROJECTS.length} PROJECTS &middot; CLICK THE COMMAND TO LIST THEM</div>`;
+    <div class="fx-proj-foot">// ${PROJECTS.length} ENTRIES &middot; KAM TEAM + PERSONAL &middot; CLICK THE COMMAND TO LIST THEM</div>`;
   document.body.appendChild(win);
 
   const typed = win.querySelector(".fx-proj-typed");
   const cmdBtn = win.querySelector(".fx-proj-cmd");
   const list = win.querySelector(".fx-proj-list");
-  const cmd = "ls /projects";
+  const cmd = "ls /portfolio";
   [...cmd].forEach((c, i) => setTimeout(() => { typed.textContent += c; }, REDUCED ? 0 : i * 30));
 
   // Clicking the prompt "runs" ls /projects: toggles the project list open/closed
