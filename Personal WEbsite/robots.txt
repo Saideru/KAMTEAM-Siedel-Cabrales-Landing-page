@@ -1,0 +1,32 @@
+# robots.txt for https://vexcel-path.kam-team.com
+
+User-agent: *
+Allow: /
+
+# AI search / answer bots — keep allowed so Vexcel Path can be cited in AI answers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# AI training bots — change "Allow: /" to "Disallow: /" to opt OUT of training
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vexcel-path.kam-team.com/sitemap.xml
